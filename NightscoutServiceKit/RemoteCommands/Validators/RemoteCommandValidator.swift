@@ -16,6 +16,14 @@ struct RemoteCommandValidator {
     }
     
     func validate(remoteNotification: RemoteNotification) throws {
+        if let carbChange = remoteNotification as? RemoteCarbChangeNotification, carbChange.expirationRequired() {
+            guard carbChange.expiration != nil else {
+                throw RemoteCarbChangeValidationError.missingExpiration
+            }
+            guard carbChange.sentAtValue != nil else {
+                throw RemoteCarbChangeValidationError.missingSentAt
+            }
+        }
         try validateExpirationDate(remoteNotification: remoteNotification)
         if remoteNotification.otpValidationRequired() {
             try validateOTP(remoteNotification: remoteNotification)

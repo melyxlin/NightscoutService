@@ -13,6 +13,8 @@ public enum Action: Codable {
     case cancelTemporaryOverride(OverrideCancelAction)
     case bolusEntry(BolusAction)
     case carbsEntry(CarbAction)
+    case carbsDelete(CarbDeleteAction)
+    case carbsEdit(CarbEditAction)
     
     public var description: String {
         return "\(actionName) \(actionParameterDescription)"
@@ -22,6 +24,10 @@ public enum Action: Codable {
         switch self {
         case .carbsEntry:
             return LocalizedString("Carb Entry", comment: "The remote action name for Carb Entry")
+        case .carbsDelete:
+            return LocalizedString("Delete Carbs", comment: "The remote action name for deleting a carb entry")
+        case .carbsEdit:
+            return LocalizedString("Edit Carbs", comment: "The remote action name for editing a carb entry")
         case .bolusEntry:
             return LocalizedString("Bolus Entry", comment: "The remote action name for Bolus Entry")
         case .cancelTemporaryOverride:
@@ -35,6 +41,11 @@ public enum Action: Codable {
         switch self {
         case .carbsEntry(let carbAction):
             let amountFormatted = Self.numberFormatter.string(from: carbAction.amountInGrams as NSNumber) ?? ""
+            return "\(amountFormatted)" + " " + carbGramAbbreviation
+        case .carbsDelete(let deleteAction):
+            return String(deleteAction.syncIdentifier.prefix(8))
+        case .carbsEdit(let editAction):
+            let amountFormatted = Self.numberFormatter.string(from: editAction.amountInGrams as NSNumber) ?? ""
             return "\(amountFormatted)" + " " + carbGramAbbreviation
         case .bolusEntry(let bolusAction):
             let amountFormatted = Self.numberFormatter.string(from: bolusAction.amountInUnits as NSNumber) ?? ""

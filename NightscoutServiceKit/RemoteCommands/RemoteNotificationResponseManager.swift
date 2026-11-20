@@ -21,12 +21,14 @@ class RemoteNotificationResponseManager {
         let commandStatus: String
         let commandType: String
         let timestamp: TimeInterval
+        let syncIdentifier: String?
         
         enum CodingKeys: String, CodingKey {
             case aps
             case commandStatus = "command_status"
             case commandType = "command_type"
             case timestamp
+            case syncIdentifier = "sync_identifier"
         }
     }
     
@@ -43,6 +45,8 @@ class RemoteNotificationResponseManager {
     enum CommandType: String {
         case bolus = "bolus"
         case carbs = "carbs"
+        case carbsDelete = "carbs_delete"
+        case carbsEdit = "carbs_edit"
         case override = "override"
         case cancelOverride = "cancel_override"
     }
@@ -51,7 +55,8 @@ class RemoteNotificationResponseManager {
         to returnInfo: ReturnNotificationInfo?,
         commandType: CommandType,
         success: Bool,
-        message: String
+        message: String,
+        syncIdentifier: String? = nil
     ) async {
         guard let returnInfo = returnInfo else {
             os_log("No return notification info provided, skipping response", log: log, type: .info)
@@ -74,7 +79,8 @@ class RemoteNotificationResponseManager {
             ),
             commandStatus: success ? "success" : "failed",
             commandType: commandType.rawValue,
-            timestamp: Date().timeIntervalSince1970
+            timestamp: Date().timeIntervalSince1970,
+            syncIdentifier: syncIdentifier
         )
         
         await sendPushNotification(

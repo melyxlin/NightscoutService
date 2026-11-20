@@ -179,6 +179,7 @@ extension StoredDosingDecision {
                                    enacted: automaticDoseDecision?.loopStatusEnacted,
                                    failureReason: automaticDoseDecision?.loopStatusFailureReason,
                                    failureCode: automaticDoseDecision?.errors.first?.id,
+                                   testingDetails: ["remoteCommands": RemoteNotificationCapabilities.supported],
                                    algorithmExperiments: (automaticDoseDecision?.algorithmExperiments ?? algorithmExperiments)?.map { $0.jsonObject }),
             overrideStatus: overrideStatus)
     }

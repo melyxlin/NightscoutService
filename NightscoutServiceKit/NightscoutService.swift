@@ -23,7 +23,7 @@ public final class NightscoutService: Service {
 
     public static let localizedTitle = LocalizedString("Nightscout", comment: "The title of the Nightscout service")
     
-    public let objectIdCacheKeepTime = TimeInterval(24 * 60 * 60)
+    public let objectIdCacheKeepTime = TimeInterval(48 * 60 * 60)
 
     public weak var serviceDelegate: ServiceDelegate?
     
@@ -301,7 +301,7 @@ extension NightscoutService: RemoteDataService {
         }
 
         let statuses = uploadPairs.map { (decision, automaticDoseDecision) in
-            return decision.deviceStatus(automaticDoseDecision: automaticDoseDecision)
+            return decision.deviceStatus(automaticDoseDecision: automaticDoseDecision).addingRemoteCommand(ProfileSwitchCommand.commandKey)
         }
 
         guard statuses.count > 0 else {
@@ -479,6 +479,7 @@ extension NightscoutService: RemoteCommandSourceV1Delegate {
             os_log("Return notification info available, will send response after command processing", log: .default, type: .info)
         }
         
+        var syncIdentifier: String? = nil
         var commandType: RemoteNotificationResponseManager.CommandType = .bolus // Default, will be set in switch
         var success = false
         var message = ""
@@ -517,6 +518,26 @@ extension NightscoutService: RemoteCommandSourceV1Delegate {
                 )
                 success = true
                 message = String(format: "Carbs entry of %.1f g delivered successfully", carbCommand.amountInGrams)
+
+            case .carbsDelete(let deleteCommand):
+                commandType = .carbsDelete
+                syncIdentifier = deleteCommand.syncIdentifier
+                try await remoteCarbEditDelegate().deleteRemoteCarbs(syncIdentifier: deleteCommand.syncIdentifier)
+                success = true
+                message = "Carb entry deleted successfully"
+
+            case .carbsEdit(let editCommand):
+                commandType = .carbsEdit
+                syncIdentifier = editCommand.syncIdentifier
+                try await remoteCarbEditDelegate().replaceRemoteCarbs(
+                    syncIdentifier: editCommand.syncIdentifier,
+                    amountInGrams: editCommand.amountInGrams,
+                    absorptionTime: editCommand.absorptionTime,
+                    foodType: editCommand.foodType,
+                    startDate: editCommand.startDate
+                )
+                success = true
+                message = String(format: "Carb entry updated to %.1f g", editCommand.amountInGrams)
             }
         } catch {
             message = "Command failed: \(error.localizedDescription)"
@@ -526,7 +547,8 @@ extension NightscoutService: RemoteCommandSourceV1Delegate {
                     to: returnInfo,
                     commandType: commandType,
                     success: false,
-                    message: message
+                    message: message,
+                    syncIdentifier: syncIdentifier
                 )
             }
             throw error
@@ -538,7 +560,8 @@ extension NightscoutService: RemoteCommandSourceV1Delegate {
                 to: returnInfo,
                 commandType: commandType,
                 success: success,
-                message: message
+                message: message,
+                syncIdentifier: syncIdentifier
             )
         }
     }

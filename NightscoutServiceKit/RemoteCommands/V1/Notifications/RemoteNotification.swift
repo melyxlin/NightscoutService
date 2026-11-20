@@ -102,6 +102,10 @@ extension Dictionary<String, AnyObject> {
     func toRemoteNotification() throws -> RemoteNotification {
         if BolusRemoteNotification.includedInNotification(self) {
             return try BolusRemoteNotification(dictionary: self)
+        } else if CarbDeleteRemoteNotification.includedInNotification(self) {
+            return try CarbDeleteRemoteNotification(dictionary: self)
+        } else if CarbEditRemoteNotification.includedInNotification(self) {
+            return try CarbEditRemoteNotification(dictionary: self)
         } else if CarbRemoteNotification.includedInNotification(self) {
             return try CarbRemoteNotification(dictionary: self)
         }  else if OverrideRemoteNotification.includedInNotification(self) {

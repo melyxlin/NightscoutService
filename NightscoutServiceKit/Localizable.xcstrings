@@ -408,6 +408,12 @@
         }
       }
     },
+    "Delete Carbs" : {
+      "comment" : "The remote action name for deleting a carb entry"
+    },
+    "Edit Carbs" : {
+      "comment" : "The remote action name for editing a carb entry"
+    },
     "Expired" : {
       "comment" : "Remote command error description: expired.",
       "localizations" : {
@@ -592,6 +598,12 @@
         }
       }
     },
+    "It changed after it was uploaded. Review it again and resend." : {
+      "comment" : "Remote profile switch error description: profile differs from the previewed one."
+    },
+    "Missing expiration" : {
+      "comment" : "Remote command error description: missing expiration."
+    },
     "Missing OTP" : {
       "comment" : "Remote command error description: Missing OTP.",
       "localizations" : {
@@ -656,6 +668,9 @@
           }
         }
       }
+    },
+    "Missing sent-at time" : {
+      "comment" : "Remote command error description: missing sent-at."
     },
     "Nightscout" : {
       "comment" : "The title of the Nightscout service",
@@ -1025,6 +1040,18 @@
           }
         }
       }
+    },
+    "Profile '%1$@' not activated: %2$@" : {
+      "comment" : "Remote profile switch failure. (1: profile name, 2: reason)"
+    },
+    "Profile Switch" : {
+      "comment" : "The remote action name for Profile Switch"
+    },
+    "Profile switching is not available" : {
+      "comment" : "Remote profile switch error description: host cannot switch profiles."
+    },
+    "Remote carb delete and edit are not available" : {
+      "comment" : "Remote command error description: carb delete and edit unavailable."
     },
     "U" : {
       "comment" : "The remote action abbreviation for bolus units",
