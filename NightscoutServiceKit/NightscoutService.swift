@@ -301,7 +301,7 @@ extension NightscoutService: RemoteDataService {
         }
 
         let statuses = uploadPairs.map { (decision, automaticDoseDecision) in
-            return decision.deviceStatus(automaticDoseDecision: automaticDoseDecision)
+            return decision.deviceStatus(automaticDoseDecision: automaticDoseDecision).addingRemoteCommand(TherapyProfileRemoteCommand.deviceStatusSwitchCommand)
         }
 
         guard statuses.count > 0 else {
@@ -379,30 +379,13 @@ extension NightscoutService: RemoteDataService {
             return
         }
 
-        var previous = lastUploadedProfile.value
-        var changed: [ProfileSet] = []
-        for profileSet in stored.compactMap({ $0.profileSet }) {
-            let content = Self.profileContent(profileSet)
-            if content == nil || content != previous {
-                changed.append(profileSet)
-                previous = content
-            }
-        }
+        let (changed, switches, previous) = Self.therapyProfileUploads(for: stored, after: lastUploadedProfile.value)
 
         guard !changed.isEmpty else {
             return
         }
 
-        try await withCheckedThrowingContinuation({ (continuation: CheckedContinuation<Void, Error>) -> Void in
-            uploader.uploadProfiles(changed) { result in
-                switch result {
-                case .success:
-                    continuation.resume()
-                case .failure(let error):
-                    continuation.resume(throwing: error)
-                }
-            }
-        })
+        try await uploadTherapyProfileSets(changed, switches: switches, uploader: uploader)
 
         lastUploadedProfile.value = previous
         stateDelegate?.pluginDidUpdateState(self)

@@ -4,6 +4,15 @@
     "%@ Activity" : {
       "comment" : "Name of an activity override (1: activity type name)"
     },
+    "%1$@ has a malformed entry" : {
+      "comment" : "Remote profile error: malformed entry (1: setting name)"
+    },
+    "A schedule could not be read" : {
+      "comment" : "Remote profile error: schedule not built"
+    },
+    "Basal Rates" : {
+      "comment" : "Remote profile schedule name: basal rates"
+    },
     "Bolus Entry" : {
       "comment" : "The remote action name for Bolus Entry",
       "localizations" : {
@@ -288,6 +297,12 @@
           }
         }
       }
+    },
+    "Carb Ratios" : {
+      "comment" : "Remote profile schedule name: carb ratios"
+    },
+    "Correction Range" : {
+      "comment" : "Remote profile schedule name: correction range"
     },
     "Custom Override" : {
       "comment" : "Name of custom override",
@@ -592,6 +607,9 @@
         }
       }
     },
+    "Insulin Sensitivities" : {
+      "comment" : "Remote profile schedule name: insulin sensitivities"
+    },
     "Missing OTP" : {
       "comment" : "Remote command error description: Missing OTP.",
       "localizations" : {
@@ -787,6 +805,9 @@
           }
         }
       }
+    },
+    "Nightscout receives your workouts and shows them as Exercise treatments." : {
+      "comment" : "What Nightscout does with exercise data, shown with the exercise data setting"
     },
     "Override" : {
       "comment" : "The remote action name for Override",
@@ -1026,6 +1047,12 @@
         }
       }
     },
+    "The command has no fingerprint of the original profile" : {
+      "comment" : "Remote profile error: missing base fingerprint"
+    },
+    "The command has no fingerprint of the scheduled switches it replaces" : {
+      "comment" : "Remote scheduled switches error: missing base fingerprint"
+    },
     "U" : {
       "comment" : "The remote action abbreviation for bolus units",
       "localizations" : {
@@ -1155,6 +1182,9 @@
           }
         }
       }
+    },
+    "units must be mg/dL or mmol/L" : {
+      "comment" : "Remote profile error: unknown units"
     },
     "Workout" : {
       "comment" : "Name of legacy workout override\nName uploaded to Nightscout for legacy workout override",

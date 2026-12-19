@@ -67,6 +67,8 @@
 		C102014D2526C1BA003B6FB7 /* ServiceStatusViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C102014C2526C1BA003B6FB7 /* ServiceStatusViewModel.swift */; };
 		C10201552526D3E8003B6FB7 /* NightscoutService+ServiceStatusViewModelDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10201542526D3E8003B6FB7 /* NightscoutService+ServiceStatusViewModelDelegate.swift */; };
 		C1398D2027C41E3D00416AD6 /* ProfileSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1398D1F27C41E3D00416AD6 /* ProfileSet.swift */; };
+		A97684224FEACE02495A1DF8 /* NightscoutService+TherapyProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D13F7A7CFDECBF581F41E491 /* NightscoutService+TherapyProfiles.swift */; };
+		FAAA724B658BF39EE8BFC77B /* TherapyProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B101C57E7DEB27C62A19A936 /* TherapyProfile.swift */; };
 		C1398D2227C434FB00416AD6 /* Data.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1398D2127C434FB00416AD6 /* Data.swift */; };
 		C177C4522ABE2D9300911B56 /* PersistedCgmEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C177C4512ABE2D8900911B56 /* PersistedCgmEvent.swift */; };
 		E7A1D0012F1B4A0E00A1B2C3 /* StoredWorkout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7A1D0002F1B4A0E00A1B2C3 /* StoredWorkout.swift */; };
@@ -205,6 +207,8 @@
 		C10201542526D3E8003B6FB7 /* NightscoutService+ServiceStatusViewModelDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NightscoutService+ServiceStatusViewModelDelegate.swift"; sourceTree = "<group>"; };
 		C130B6F727DD4CD000173048 /* NightscoutUploadKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = NightscoutUploadKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C1398D1F27C41E3D00416AD6 /* ProfileSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileSet.swift; sourceTree = "<group>"; };
+		D13F7A7CFDECBF581F41E491 /* NightscoutService+TherapyProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NightscoutService+TherapyProfiles.swift"; sourceTree = "<group>"; };
+		B101C57E7DEB27C62A19A936 /* TherapyProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TherapyProfile.swift; sourceTree = "<group>"; };
 		C1398D2127C434FB00416AD6 /* Data.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Data.swift; sourceTree = "<group>"; };
 		C177C4512ABE2D8900911B56 /* PersistedCgmEvent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PersistedCgmEvent.swift; sourceTree = "<group>"; };
 		E7A1D0002F1B4A0E00A1B2C3 /* StoredWorkout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoredWorkout.swift; sourceTree = "<group>"; };
@@ -274,6 +278,8 @@
 				C177C4512ABE2D8900911B56 /* PersistedCgmEvent.swift */,
 				C1E10F002ABF3B190036A416 /* PersistedPumpEvent.swift */,
 				C1398D1F27C41E3D00416AD6 /* ProfileSet.swift */,
+				D13F7A7CFDECBF581F41E491 /* NightscoutService+TherapyProfiles.swift */,
+				B101C57E7DEB27C62A19A936 /* TherapyProfile.swift */,
 				E7A1D0002F1B4A0E00A1B2C3 /* StoredWorkout.swift */,
 				A934B6152358F42A00949C8B /* StoredDosingDecision.swift */,
 				A94DA7632353CF930082E26D /* StoredGlucoseSample.swift */,
@@ -743,6 +749,8 @@
 				C1E703642506BE9400DAB534 /* ObjectIdCache.swift in Sources */,
 				A941B08929BCB99C00F91340 /* RemoteCommandValidator.swift in Sources */,
 				C1398D2027C41E3D00416AD6 /* ProfileSet.swift in Sources */,
+				A97684224FEACE02495A1DF8 /* NightscoutService+TherapyProfiles.swift in Sources */,
+				FAAA724B658BF39EE8BFC77B /* TherapyProfile.swift in Sources */,
 				A9AA6E6329EB07D7008FFA78 /* Action.swift in Sources */,
 				A99A115E29AA28EE007919CE /* RemoteCommandSourceV1.swift in Sources */,
 				A9246B2526231B3A00CCDCB3 /* OTPManager.swift in Sources */,
