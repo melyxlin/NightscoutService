@@ -694,7 +694,7 @@ extension NightscoutService: TherapyProfileRemoteCommandReceiver {
         guard let delegate = serviceDelegate as? TherapyProfileRemoteActionDelegate else {
             throw TherapyProfileRemoteCommandError.unavailable
         }
-        let request = DoseMetadata.RemoteRequest(serviceIdentifier: pluginIdentifier, requestId: command.id, requester: command.envelope.enteredBy, requestedAt: command.envelope.sentAt)
+        let request = RemoteRequest(serviceIdentifier: pluginIdentifier, requestId: command.id, requester: command.envelope.enteredBy, requestedAt: command.envelope.sentAt)
         switch command.kind {
         case .switchProfile(let switchCommand):
             try await delegate.switchRemoteTherapyProfile(name: switchCommand.name, expectedFingerprint: switchCommand.fingerprint, request: request)
