@@ -1139,7 +1139,8 @@ extension LoopStatus {
             currentCorrectionRange: currentCorrectionRange,
             forecastError: forecastError,
             testingDetails: testingDetails,
-            algorithmExperiments: algorithmExperiments
+            algorithmExperiments: algorithmExperiments,
+            build: build
         )
     }
 }
